@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Tarik Tunai - Kalkulator QRIS</title>
-    <meta name="description" content="Kalkulator admin fee tarik tunai QRIS. Parse transaksi otomatis, hitung biaya admin, dan lihat ringkasan.">
+    <meta name="description"
+        content="Kalkulator admin fee tarik tunai QRIS. Parse transaksi otomatis, hitung biaya admin, dan lihat ringkasan.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <!-- Animated Background -->
     <div class="bg-animation">
@@ -24,9 +29,15 @@
             <div class="logo-section">
                 <div class="logo-icon">
                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                        <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
-                        <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                        <rect width="32" height="32" rx="8" fill="url(#logo-grad)" />
+                        <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366f1" />
+                                <stop offset="1" stop-color="#8b5cf6" />
+                            </linearGradient>
+                        </defs>
                     </svg>
                 </div>
                 <div>
@@ -43,15 +54,43 @@
         <!-- Tab Navigation -->
         <nav class="tab-nav" id="tabNav">
             <button class="tab-btn active" data-tab="parser" id="tabParser">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14,2 14,8 20,8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10,9 9,9 8,9" />
+                </svg>
                 Parser Transaksi
             </button>
             <button class="tab-btn" data-tab="calculator" id="tabCalculator">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="8" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" />
+                    <line x1="8" y1="6" x2="16" y2="6" />
+                    <line x1="8" y1="10" x2="8" y2="10" />
+                    <line x1="12" y1="10" x2="12" y2="10" />
+                    <line x1="16" y1="10" x2="16" y2="10" />
+                    <line x1="8" y1="14" x2="8" y2="14" />
+                    <line x1="12" y1="14" x2="12" y2="14" />
+                    <line x1="16" y1="14" x2="16" y2="14" />
+                    <line x1="8" y1="18" x2="8" y2="18" />
+                    <line x1="12" y1="18" x2="12" y2="18" />
+                    <line x1="16" y1="18" x2="16" y2="18" />
+                </svg>
                 Kalkulator
             </button>
             <button class="tab-btn" data-tab="tiers" id="tabTiers">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
                 Daftar Tarif
             </button>
         </nav>
@@ -63,19 +102,41 @@
                 <label class="fee-label">Metode Pembayaran:</label>
                 <div class="toggle-group" id="feeTypeToggle">
                     <button class="toggle-btn active" data-type="auto" id="toggleAuto">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6M21.5 22v-6h-6"/><path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2.5 2v6h6M21.5 22v-6h-6" />
+                            <path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2" />
+                        </svg>
                         Auto (Semua)
                     </button>
                     <button class="toggle-btn" data-type="qris" id="toggleQris">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                        </svg>
                         QRIS
                     </button>
                     <button class="toggle-btn" data-type="transfer" id="toggleTransfer">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4z" />
+                        </svg>
                         Transfer
                     </button>
                     <button class="toggle-btn" data-type="tiket" id="toggleTiket">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v2"/><path d="M15 11v2"/><path d="M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 5v2" />
+                            <path d="M15 11v2" />
+                            <path d="M15 17v2" />
+                            <path
+                                d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
+                        </svg>
                         Tiket
                     </button>
                 </div>
@@ -85,22 +146,37 @@
             <div class="input-section">
                 <div class="input-header">
                     <h2>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                        </svg>
                         Paste Data Transaksi
                     </h2>
                     <button class="btn-icon" id="btnPasteSample" title="Muat contoh data">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14,2 14,8 20,8" />
+                        </svg>
                         Contoh
                     </button>
                 </div>
                 <textarea id="rawInput" placeholder="Paste data transaksi di sini..." spellcheck="false"></textarea>
                 <div class="input-actions">
                     <button class="btn-secondary" id="btnClear">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="3,6 5,6 21,6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
                         Hapus
                     </button>
                     <button class="btn-primary" id="btnParse">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="5,3 19,12 5,21 5,3" />
+                        </svg>
                         Proses Transaksi
                     </button>
                 </div>
@@ -110,7 +186,11 @@
             <div class="summary-cards" id="summaryCards" style="display:none;">
                 <div class="summary-card card-total">
                     <div class="card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
                     </div>
                     <div class="card-info">
                         <span class="card-label">Total Diterima</span>
@@ -119,7 +199,11 @@
                 </div>
                 <div class="summary-card card-admin">
                     <div class="card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                            <line x1="1" y1="10" x2="23" y2="10" />
+                        </svg>
                     </div>
                     <div class="card-info">
                         <span class="card-label">Total Admin Fee</span>
@@ -128,7 +212,15 @@
                 </div>
                 <div class="summary-card card-cash">
                     <div class="card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 10h2"/><path d="M20 10h2"/><path d="M2 14h2"/><path d="M20 14h2"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="6" width="20" height="12" rx="2" />
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M2 10h2" />
+                            <path d="M20 10h2" />
+                            <path d="M2 14h2" />
+                            <path d="M20 14h2" />
+                        </svg>
                     </div>
                     <div class="card-info">
                         <span class="card-label">Total Tunai Keluar</span>
@@ -137,7 +229,13 @@
                 </div>
                 <div class="summary-card card-count">
                     <div class="card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
                     </div>
                     <div class="card-info">
                         <span class="card-label">Jumlah Transaksi</span>
@@ -146,7 +244,11 @@
                 </div>
                 <div class="summary-card card-payment">
                     <div class="card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
                     </div>
                     <div class="card-info">
                         <span class="card-label">QRIS Bayar</span>
@@ -159,11 +261,22 @@
             <div class="results-section" id="resultsSection" style="display:none;">
                 <div class="results-header">
                     <h2>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <line x1="3" y1="9" x2="21" y2="9" />
+                            <line x1="3" y1="15" x2="21" y2="15" />
+                            <line x1="9" y1="3" x2="9" y2="21" />
+                        </svg>
                         Detail Transaksi
                     </h2>
                     <button class="btn-icon" id="btnExport" title="Export CSV">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7,10 12,15 17,10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
                         Export
                     </button>
                 </div>
@@ -196,10 +309,15 @@
             <div class="calc-container">
                 <div class="calc-card">
                     <h2>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="4" y="2" width="16" height="20" rx="2" />
+                            <line x1="8" y1="6" x2="16" y2="6" />
+                        </svg>
                         Kalkulator Admin Fee
                     </h2>
-                    <p class="calc-desc">Masukkan nominal tunai yang ingin ditarik, maka total yang harus dibayar via QRIS akan dihitung otomatis.</p>
+                    <p class="calc-desc">Masukkan nominal tunai yang ingin ditarik, maka total yang harus dibayar via
+                        QRIS akan dihitung otomatis.</p>
 
                     <div class="calc-mode-toggle">
                         <button class="calc-mode-btn active" data-mode="nominal" id="modeNominal">Dari Nominal</button>
@@ -210,7 +328,8 @@
                         <label class="fee-label">Metode:</label>
                         <div class="toggle-group" id="calcFeeType">
                             <button class="toggle-btn active" data-type="qris" id="calcToggleQris">Via QRIS</button>
-                            <button class="toggle-btn" data-type="transfer" id="calcToggleTransfer">Via Transfer</button>
+                            <button class="toggle-btn" data-type="transfer" id="calcToggleTransfer">Via
+                                Transfer</button>
                             <button class="toggle-btn" data-type="tiket" id="calcToggleTiket">Via Tiket</button>
                         </div>
                     </div>
@@ -219,7 +338,8 @@
                         <label id="calcInputLabel">Nominal Tunai (Rp)</label>
                         <div class="calc-input-wrapper">
                             <span class="calc-currency">Rp</span>
-                            <input type="text" id="calcInput" placeholder="200.000" inputmode="numeric" autocomplete="off">
+                            <input type="text" id="calcInput" placeholder="200.000" inputmode="numeric"
+                                autocomplete="off">
                         </div>
                     </div>
 
@@ -267,57 +387,129 @@
             <div class="tiers-container">
                 <div class="tier-card">
                     <div class="tier-header qris-tier">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                        </svg>
                         <h2>Via QRIS</h2>
                     </div>
                     <table class="tier-table">
                         <thead>
-                            <tr><th>Nominal</th><th>Admin</th></tr>
+                            <tr>
+                                <th>Nominal</th>
+                                <th>Admin</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Rp 10.000 – Rp 200.000</td><td class="admin-cell">Rp 3.000</td></tr>
-                            <tr><td>Rp 200.001 – Rp 500.000</td><td class="admin-cell">Rp 5.000</td></tr>
-                            <tr><td>Rp 500.001 – Rp 1.000.000</td><td class="admin-cell">Rp 10.000</td></tr>
-                            <tr><td>Rp 1.000.001 – Rp 1.500.000</td><td class="admin-cell">Rp 15.000</td></tr>
-                            <tr><td>Rp 1.500.001 – Rp 2.000.000</td><td class="admin-cell">Rp 20.000</td></tr>
+                            <tr>
+                                <td>Rp 10.000 – Rp 200.000</td>
+                                <td class="admin-cell">Rp 3.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 200.001 – Rp 500.000</td>
+                                <td class="admin-cell">Rp 5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 500.001 – Rp 1.000.000</td>
+                                <td class="admin-cell">Rp 10.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 1.000.001 – Rp 1.500.000</td>
+                                <td class="admin-cell">Rp 15.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 1.500.001 – Rp 2.000.000</td>
+                                <td class="admin-cell">Rp 20.000</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="tier-card">
                     <div class="tier-header transfer-tier">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4z" />
+                        </svg>
                         <h2>Via Transfer</h2>
                     </div>
                     <table class="tier-table">
                         <thead>
-                            <tr><th>Nominal</th><th>Admin</th></tr>
+                            <tr>
+                                <th>Nominal</th>
+                                <th>Admin</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Rp 10.000 – Rp 200.000</td><td class="admin-cell">Rp 3.000</td></tr>
-                            <tr><td>Rp 200.001 – Rp 5.000.000</td><td class="admin-cell">Rp 5.000</td></tr>
-                            <tr><td>Rp 5.000.001 – Rp 10.000.000</td><td class="admin-cell">Rp 10.000</td></tr>
-                            <tr><td>Rp 10.000.001 – Rp 20.000.000</td><td class="admin-cell">Rp 20.000</td></tr>
-                            <tr><td>Rp 20.000.001 – Rp 50.000.000</td><td class="admin-cell">Rp 25.000</td></tr>
+                            <tr>
+                                <td>Rp 10.000 – Rp 200.000</td>
+                                <td class="admin-cell">Rp 3.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 200.001 – Rp 5.000.000</td>
+                                <td class="admin-cell">Rp 5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 5.000.001 – Rp 10.000.000</td>
+                                <td class="admin-cell">Rp 10.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 10.000.001 – Rp 20.000.000</td>
+                                <td class="admin-cell">Rp 20.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 20.000.001 – Rp 50.000.000</td>
+                                <td class="admin-cell">Rp 25.000</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="tier-card">
                     <div class="tier-header tiket-tier">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5v2"/><path d="M15 11v2"/><path d="M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 5v2" />
+                            <path d="M15 11v2" />
+                            <path d="M15 17v2" />
+                            <path
+                                d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
+                        </svg>
                         <h2>Via Tiket</h2>
                     </div>
                     <table class="tier-table">
                         <thead>
-                            <tr><th>Nominal</th><th>Admin</th></tr>
+                            <tr>
+                                <th>Nominal</th>
+                                <th>Admin</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Rp 10.000 – Rp 200.000</td><td class="admin-cell">Rp 3.000</td></tr>
-                            <tr><td>Rp 200.001 – Rp 5.000.000</td><td class="admin-cell">Rp 5.000</td></tr>
-                            <tr><td>Rp 5.000.001 – Rp 10.000.000</td><td class="admin-cell">Rp 10.000</td></tr>
-                            <tr><td>Rp 10.000.001 – Rp 20.000.000</td><td class="admin-cell">Rp 20.000</td></tr>
-                            <tr><td>Rp 20.000.001 – Rp 50.000.000</td><td class="admin-cell">Rp 25.000</td></tr>
+                            <tr>
+                                <td>Rp 10.000 – Rp 200.000</td>
+                                <td class="admin-cell">Rp 3.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 200.001 – Rp 5.000.000</td>
+                                <td class="admin-cell">Rp 5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 5.000.001 – Rp 10.000.000</td>
+                                <td class="admin-cell">Rp 10.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 10.000.001 – Rp 20.000.000</td>
+                                <td class="admin-cell">Rp 20.000</td>
+                            </tr>
+                            <tr>
+                                <td>Rp 20.000.001 – Rp 50.000.000</td>
+                                <td class="admin-cell">Rp 25.000</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -325,7 +517,11 @@
                 <!-- Rekening Info -->
                 <div class="tier-card rekening-card">
                     <div class="tier-header rekening-tier">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
                         <h2>Kirim ke Rekening</h2>
                     </div>
                     <div class="rekening-list">
@@ -351,7 +547,7 @@
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>Admin Tarik Tunai &copy; 2026 — ALFA 1 (NMID: ID2026563785834)</p>
+            <p>Admin Tarik Tunai &copy; 2026 — CV. ASYA BISNIS INDONESIA</p>
         </footer>
     </div>
 
@@ -360,4 +556,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>
